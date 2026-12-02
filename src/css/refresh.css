@@ -366,3 +366,110 @@ html.js-reveal .is-visible { opacity: 1; translate: 0 0; }
 .section-heading { max-width: none; }
 .section-heading p { max-width: 820px; }
 .demo-subheading { max-width: 860px; margin-left: auto; margin-right: auto; }
+
+/* Hero : titre pleine largeur, texte et image dessous */
+.hero-head { position: relative; margin-bottom: 2.5rem; }
+.hero-head h1 {
+  margin: 1rem 0 0;
+  font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+.hero-grid { align-items: start; }
+@media (max-width: 1024px) {
+  .hero-head { margin-bottom: 1.6rem; }
+}
+
+/* ==========================================================================
+   Adaptation aux écrans (mobile, tablette, PC, grands écrans, faible hauteur)
+   ========================================================================== */
+
+/* Formulaires : cartes pleine largeur */
+.engage-grid { grid-template-columns: 1fr; }
+.engage-card { padding: clamp(1.25rem, 3vw, 2rem); }
+.engage-card form { max-width: none; }
+
+/* Conteneur et espacements fluides */
+.container { width: min(var(--container), calc(100% - clamp(2rem, 6vw, 5rem))); }
+.section { padding: clamp(3.5rem, 8vw, 5.5rem) 0; }
+.section-heading { margin-bottom: clamp(1.8rem, 4vw, 2.5rem); }
+.section-heading h2 { font-size: clamp(1.7rem, 3.6vw, 3rem); }
+.hero-copy p { font-size: clamp(1rem, 1.4vw, 1.12rem); }
+
+/* Grands écrans */
+@media (min-width: 1600px) {
+  :root { --container: 1360px; }
+  html { font-size: 112.5%; }
+}
+@media (min-width: 2200px) {
+  :root { --container: 1560px; }
+  html { font-size: 125%; }
+}
+
+/* Tablette : menu burger dès 1100px (7 liens + 2 boutons ne tiennent pas) */
+@media (max-width: 1100px) {
+  .nav-toggle { display: inline-block; }
+  .nav-menu {
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    top: calc(100% + 0.5rem);
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1rem;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-lg);
+    max-height: calc(100vh - var(--header-height) - 1.5rem);
+    overflow-y: auto;
+  }
+  .nav-menu.is-open { display: flex; }
+  .nav-links { flex-direction: column; align-items: flex-start; }
+  .nav-menu .btn { width: 100%; }
+  .site-header { position: sticky; }
+}
+
+/* Tablette portrait */
+@media (min-width: 761px) and (max-width: 1024px) {
+  .feature-grid, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .audience-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+  .hero-actions { flex-direction: column; }
+  .hero-actions .btn { width: 100%; }
+  .hero-visual { padding: 0.8rem; }
+  .float-badge-top { left: -0.2rem; }
+  .float-badge-bottom { right: -0.2rem; }
+  .audience-grid { grid-template-columns: 1fr; }
+  .oss-panel { padding: 1.4rem; }
+  .oss-panel .btn { width: 100%; }
+  .sources-list a { white-space: normal; }
+  .compare-honesty { padding: 1.1rem; }
+  .footer-links { gap: 0.6rem 1rem; }
+}
+
+/* Très petits écrans */
+@media (max-width: 380px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .hero-chips li { font-size: 0.78rem; }
+  .cf-turnstile { transform: scale(0.9); transform-origin: left top; }
+}
+
+/* Faible hauteur (téléphone en paysage, fenêtre basse) :
+   header non collant pour ne pas manger l'écran */
+@media (max-height: 520px) {
+  .site-header { position: relative; }
+  :root { --header-height: 60px; }
+  .hero { padding: 2rem 0; }
+}
+
+/* Écrans tactiles : cibles plus grandes, pas de survol collant */
+@media (hover: none) {
+  .nav-links a { padding: 0.5rem 0; }
+  .step-card:hover, .feature-card:hover, .stat-card:hover, .card:hover { transform: none; }
+}
