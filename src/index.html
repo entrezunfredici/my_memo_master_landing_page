@@ -23,6 +23,7 @@
   <meta name="twitter:image" content="https://my-memo-master.com/assets/revision-alternante.webp" />
 
   <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/refresh.css" />
 
   <!-- Données structurées : identité de l'entité, pour désambiguïser MyMemoMaster -->
   <script type="application/ld+json">
@@ -132,7 +133,8 @@
           <a href="#comparatif">Comparatif</a>
           <a href="#faq">FAQ</a>
         </div>
-        <a class="btn btn-primary" href="#acces">Accéder à l'application</a>
+        <a class="btn btn-primary" href="https://app.my-memo-master.com/auth">Se connecter </a>
+        <a class="btn btn-primary" href="https://app.my-memo-master.com/register">S'inscrire </a>
       </nav>
     </div>
   </header>
@@ -143,15 +145,21 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <span class="eyebrow">● Bêta test en cours</span>
-          <h1>Une plateforme pour mieux réviser, mieux s’organiser et progresser avec méthode.</h1>
+          <h1>Une plateforme pour <span class="text-gradient">mieux réviser</span>, mieux s’organiser et progresser avec méthode.</h1>
           <p>
             <strong>MyMemoMaster</strong> réunit dans un même espace les cartes mentales, les flashcards,
             les exercices, le planning et le suivi de progression pour aider les étudiants et les enseignants à construire une révision plus active et plus lisible.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-secondary" href="#acces">Accéder à l'application</a>
-            <a class="btn btn-secondary" href="#fonctionnement">Découvrir les fonctionnalités</a>
+            <a class="btn btn-primary btn-lg" href="#acces">Accéder à l'application</a>
+            <a class="btn btn-secondary btn-lg" href="#fonctionnement">Découvrir les fonctionnalités</a>
           </div>
+          <ul class="hero-chips" aria-label="Points clés">
+            <li>Cartes mentales</li>
+            <li>Flashcards Leitner</li>
+            <li>Exercices corrigés par IA</li>
+            <li>Planning</li>
+          </ul>
           <p class="hero-note">Projet en évolution — vos retours nous aident à construire la meilleure version de MyMemoMaster.</p>
         </div>
 
@@ -159,6 +167,8 @@
           <div class="hero-photo-card">
             <img class="hero-photo" src="assets/revision-alternante.webp" alt="Un étudiant révise sur son ordinateur avec MyMemoMaster affiché à l'écran." />
           </div>
+          <div class="float-badge float-badge-top" aria-hidden="true"><span class="dot"></span>Gratuit pendant la bêta</div>
+          <div class="float-badge float-badge-bottom" aria-hidden="true">Open source · MIT</div>
         </div>
       </div>
     </section>
@@ -343,13 +353,6 @@
         </div>
 
         <div class="engage-grid">
-          <article class="engage-card">
-            <h3>Accéder à l'application</h3>
-            <p>MyMemoMaster est disponible en bêta : connectez-vous ou créez votre compte pour commencer à réviser dès maintenant.</p>
-            <a class="btn btn-primary" id="appAccessLink" href="https://app.my-memo-master.com" target="_blank" rel="noopener">Accéder à l'application</a>
-            <p class="fine-print">Projet en évolution constante — vos retours nous aident à construire la meilleure version de MyMemoMaster.</p>
-          </article>
-
           <article class="engage-card">
             <h3>Nous faire un retour</h3>
             <p>Vous avez une remarque ou une suggestion d’amélioration? Votre retour peut aider à faire evoluer la plateforme.</p>
