@@ -64,8 +64,12 @@ export function initForms() {
   bindForm({
     form: document.getElementById('androidForm'),
     status: document.getElementById('androidStatus'),
-    endpoint: config.androidWaitlistEndpoint,
-    buildBody: (form) => ({ email: form.androidEmail.value.trim() }),
+    // Même route que les retours (déjà déployée) : l'inscription arrive par e-mail
+    // au support, repérable à son préfixe.
+    endpoint: config.feedbackEndpoint,
+    buildBody: (form) => ({
+      message: `[Inscription liste Android]\nNouvelle inscription à la liste de diffusion Android :\n${form.androidEmail.value.trim()}`
+    }),
     successMessage: 'Merci ! Votre adresse a bien été ajoutée à la liste Android.'
   });
 }
