@@ -38,7 +38,8 @@ function bindForm({ form, status, endpoint, buildBody, successMessage }) {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       setStatusMessage(status, successMessage);
       form.reset();
-    } catch {
+    } catch (error) {
+      console.error(`Envoi vers ${endpoint} échoué :`, error);
       setStatusMessage(
         status,
         `L’envoi a échoué. Vous pouvez nous écrire directement à ${config.contactEmail}.`,
