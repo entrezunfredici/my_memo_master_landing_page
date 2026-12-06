@@ -36,6 +36,18 @@
     "operatingSystem": "Web",
     "description": "MyMemoMaster est une plateforme web française qui aide les étudiants du post-bac à réviser activement : cartes mentales, flashcards avec système de Leitner, exercices, planning et suivi de progression. Projet open source, actuellement en bêta.",
     "applicationSubCategory": "Révision et méthode de travail pour étudiants",
+    "featureList": [
+      "Révision guidée adaptative",
+      "Génération de cartes et d'exercices par IA avec validation",
+      "Flashcards avec système de Leitner",
+      "Cartes mentales partageables",
+      "Exercices avec correction automatique",
+      "Planificateur de révisions et calendrier",
+      "Badges et séries",
+      "Suivi de progression",
+      "Groupes classe et établissements",
+      "Parcours d'onboarding"
+    ],
     "isAccessibleForFree": true,
     "sameAs": [
       "https://github.com/entrezunfredici/MyMemoMaster"
@@ -103,6 +115,30 @@
           "@type": "Answer",
           "text": "Oui, l'accès est entièrement gratuit pendant la bêta. Sur la version finale, l'offre étudiant restera gratuite ; les modalités de l'offre établissement ne sont pas encore définies."
         }
+      },
+      {
+        "@type": "Question",
+        "name": "Qu'est-ce que la révision guidée ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "C'est un parcours qui adapte vos séances à vos connaissances, à vos difficultés, à vos échéances et au temps disponible : l'application vous propose quoi réviser et dans quel ordre, à partir de vos cartes, exercices et cartes mentales. Elle n'utilise pas d'IA générative pour décider."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Comment fonctionne la génération par IA ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Vous pouvez générer des cartes et des exercices à partir de vos contenus de cours. Chaque proposition vous est présentée pour relecture : rien n'est ajouté à vos ressources sans que vous l'ayez validé."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Comment prendre en main l'application ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "À la première connexion, un parcours d'onboarding présente les fonctionnalités principales et propose de premières actions, comme créer un contenu ou compléter son profil. Vous pouvez vous inscrire avec votre e-mail ou vous connecter avec Google, Microsoft ou GitHub."
+        }
       }
     ]
   }
@@ -126,7 +162,7 @@
       <nav id="navMenu" class="nav-menu" aria-label="Navigation principale">
         <div class="nav-links">
           <a href="#publics">Pour qui</a>
-          <a href="#fonctionnement">Fonctionnalités</a>
+          <a href="#fonctionnalites">Fonctionnalités</a>
           <a href="#methode">Méthode</a>
           <a href="#demo">Démo</a>
           <a href="#opensource">Open source</a>
@@ -148,22 +184,24 @@
     <section class="hero">
       <div class="container hero-head">
         <span class="eyebrow">● Bêta test en cours</span>
-        <h1>Une plateforme pour <span class="text-gradient">mieux réviser</span>, mieux s’organiser et progresser avec méthode.</h1>
+        <h1>Vos révision, de la préparation à la progression, dans <span class="text-gradient">un seul parcours</span>.</h1>
       </div>
       <div class="container hero-grid">
         <div class="hero-copy">
           <p>
-            <strong>MyMemoMaster</strong> réunit dans un même espace les cartes mentales, les flashcards,
-            les exercices, le planning et le suivi de progression pour aider les étudiants et les enseignants à construire une révision plus active et plus lisible.
+            <strong>MyMemoMaster</strong> ne se contente pas de réunir des outils, il relie toutes les étapes nécéssaires pour réviser :
+            ⇒ créer ses contenus, <br/> ⇒ planifier, <br/> ⇒ réviser avec un parcours guidé,  <br/> ⇒ mesurer sa progression et ajuster sa méthode.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary btn-lg" href="https://app.my-memo-master.com/auth">Accéder à l'application</a>
-            <a class="btn btn-secondary btn-lg" href="#fonctionnement">Découvrir les fonctionnalités</a>
+            <a class="btn btn-secondary btn-lg" href="#fonctionnalites">Découvrir les fonctionnalités</a>
           </div>
           <ul class="hero-chips" aria-label="Points clés">
             <li>Cartes mentales</li>
             <li>Flashcards Leitner</li>
-            <li>Exercices corrigés par IA</li>
+            <li>Révision guidée</li>
+            <li>Génération par IA</li>
+            <li>Exercices corrigés automatiquement</li>
             <li>Planning</li>
           </ul>
           <p class="hero-note">Projet en évolution — vos retours nous aident à construire la meilleure version de MyMemoMaster.</p>
@@ -183,22 +221,157 @@
     <section class="section section-alt" id="fonctionnement">
       <div class="container">
         <div class="section-heading">
-          <span class="eyebrow">Comment ça fonctionne</span>
-          <h2>Une méthode simple en quatre étapes pour réviser avec plus de continuité.</h2>
-          <p>Le but n’est pas d’ajouter une couche d’outils, mais de rendre le travail plus lisible du début à la fin.</p>
+          <span class="eyebrow">Le workflow</span>
+          <h2>Un parcours complet, pas une pile d’outils.</h2>
+          <p>Chaque étape alimente la suivante : ce que vous créez nourrit votre planning, votre planning structure vos séances, et vos résultats ajustent la séance d’après.</p>
         </div>
 
-        <div class="steps">
-          <article class="step-card"><div class="step-number">1</div><h3>Crée tes ressources</h3><p>Prépare tes cartes mentales, tes flashcards et tes contenus de révision à partir de tes cours.</p></article>
-          <article class="step-card"><div class="step-number">2</div><h3>Révise activement</h3><p>Alterne rappel, répétition espacée et exercices pour rendre l’apprentissage plus engageant.</p></article>
-          <article class="step-card"><div class="step-number">3</div><h3>Suis ta progression</h3><p>Observe tes repères, repère les points à renforcer et évite de travailler à l’aveugle.</p></article>
-          <article class="step-card"><div class="step-number">4</div><h3>Améliore ta méthode</h3><p>Ajuste ton organisation dans la durée grâce aux retours d’usage et à une meilleure visibilité sur tes habitudes.</p></article>
+        <ol class="flow" aria-label="Le workflow MyMemoMaster en cinq étapes">
+          <li class="flow-node step-card">
+            <span class="flow-num">1</span>
+            <h3>Créer</h3>
+            <p>Cartes mentales, flashcards et exercices, à la main ou générés par IA puis validés par vous.</p>
+          </li>
+          <li class="flow-node step-card">
+            <span class="flow-num">2</span>
+            <h3>Planifier</h3>
+            <p>Un plan sur 7 jours selon vos échéances et vos disponibilités, avec calendrier et rappels.</p>
+          </li>
+          <li class="flow-node flow-node-main step-card">
+            <span class="flow-num">3</span>
+            <h3>Réviser</h3>
+            <p>Une séance guidée qui vous dit quoi réviser et dans quel ordre : Leitner, exercices, cartes mentales.</p>
+          </li>
+          <li class="flow-node step-card">
+            <span class="flow-num">4</span>
+            <h3>Mesurer</h3>
+            <p>Régularité, réussite et progression par sujet, avec badges et séries pour tenir le rythme.</p>
+          </li>
+          <li class="flow-node step-card">
+            <span class="flow-num">5</span>
+            <h3>Ajuster</h3>
+            <p>Vos résultats réorientent la prochaine séance vers ce qui reste fragile.</p>
+          </li>
+        </ol>
+        <p class="flow-loop"><span aria-hidden="true">↺</span> Le cycle recommence : l’étape 5 alimente de nouveau l’étape 2 et l’étape 3.</p>
+
+        <div class="section-heading demo-subheading flow-sub">
+          <h3>Dans une séance guidée</h3>
+          <p>Le moteur de révision guidée regarde où vous en êtes, choisit une activité, puis tient compte du résultat pour la suite. Les règles sont déterministes, elle n’utilise pas d’IA générative pour décider.</p>
+        </div>
+
+        <div class="logi" role="group" aria-label="Schéma d’une séance de révision guidée">
+          <div class="logi-col">
+            <span class="logi-label">Ce que l’application regarde</span>
+            <ul class="logi-chips">
+              <li>Flashcards à réviser aujourd’hui</li>
+              <li>Niveau de maîtrise par matière</li>
+              <li>Échéances et examens proches</li>
+              <li>Temps disponible</li>
+            </ul>
+          </div>
+          <div class="logi-arrow" aria-hidden="true"></div>
+          <div class="logi-col logi-col-decide">
+            <div class="logi-diamond"><span>Quelle est la meilleure prochaine activité ?</span></div>
+          </div>
+          <div class="logi-arrow" aria-hidden="true"></div>
+          <div class="logi-col">
+            <span class="logi-label">Activité proposée</span>
+            <ul class="logi-chips logi-chips-out">
+              <li>Flashcards (Leitner)</li>
+              <li>Exercice</li>
+              <li>Carte mentale</li>
+            </ul>
+          </div>
+          <div class="logi-arrow" aria-hidden="true"></div>
+          <div class="logi-col">
+            <span class="logi-label">Bilan</span>
+            <ul class="logi-chips logi-chips-out">
+              <li>Résultat enregistré</li>
+              <li>Maîtrise mise à jour</li>
+            </ul>
+          </div>
+        </div>
+        <p class="flow-loop"><span aria-hidden="true">↺</span> La séance enchaîne les activités, puis le bilan alimente la suite de votre parcours.</p>
+      </div>
+    </section>
+
+    <!-- Fonctionnalités -->
+    <section class="section" id="fonctionnalites">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Fonctionnalités</span>
+          <h2>Tout ce qu’il faut pour réviser, réuni au même endroit.</h2>
+          <p>Des outils de création, de révision et d’organisation qui travaillent ensemble, pour les étudiants comme pour les enseignants.</p>
+        </div>
+
+        <div class="feature-grid feature-grid-rich">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🧭</div>
+            <h3>Révision guidée <span class="tag-new">Nouveau</span></h3>
+            <p>Une séance qui s’adapte à vos connaissances, à vos difficultés, à vos échéances et au temps dont vous disposez : l’application vous indique quoi réviser et dans quel ordre, sans que vous ayez à choisir l’outil.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">✨</div>
+            <h3>Génération par IA <span class="tag-new">Nouveau</span></h3>
+            <p>Générez des cartes et des exercices à partir de vos contenus de cours, dont des PDF. Rien n’est ajouté sans votre accord : vous relisez, corrigez et validez chaque proposition avant de la conserver.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🗂️</div>
+            <h3>Flashcards &amp; Leitner</h3>
+            <p>Répétition espacée : seules les cartes à réviser aujourd’hui vous sont présentées. La correction par similarité sémantique tolère les reformulations.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🧠</div>
+            <h3>Cartes mentales</h3>
+            <p>Un éditeur pour structurer vos cours, avec un lien de partage pour montrer une carte à un camarade ou à un enseignant.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">📝</div>
+            <h3>Exercices</h3>
+            <p>Réponse libre, QCM, texte à trous, phrase à remettre en ordre : chaque type est corrigé automatiquement, avec le détail par question et l’historique de vos passages.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">📅</div>
+            <h3>Planificateur &amp; calendrier <span class="tag-new">Nouveau</span></h3>
+            <p>Un plan de révision sur les 7 prochains jours, construit d’après vos cartes à réviser, vos examens proches et vos disponibilités. Calendrier, to-do du jour et rappels par e-mail.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🏅</div>
+            <h3>Badges &amp; séries <span class="tag-new">Nouveau</span></h3>
+            <p>Badges, séries de jours consécutifs et défi quotidien pour garder le rythme sans y penser.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">📊</div>
+            <h3>Suivi de progression</h3>
+            <p>Régularité, taux de réussite, progression par sujet. Vos indicateurs ne sont visibles d’un enseignant qu’avec votre consentement, révocable à tout moment.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🏫</div>
+            <h3>Classes &amp; établissements</h3>
+            <p>Groupes classe créés par l’établissement : ressources partagées, devoirs, rendus et suivi des élèves par l’enseignant.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🚀</div>
+            <h3>Prise en main guidée</h3>
+            <p>À la première connexion, un parcours d’onboarding présente les fonctionnalités principales et propose de premières actions : créer un contenu, compléter son profil.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🔑</div>
+            <h3>Connexion simple</h3>
+            <p>Inscrivez-vous avec votre e-mail, ou connectez-vous avec votre compte Google, Microsoft ou GitHub.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">📱</div>
+            <h3>Application Android <span class="tag-soon">En préparation</span></h3>
+            <p>Une version Android est en préparation. <a class="inline-link" href="#android">Rejoignez la liste des testeurs</a>.</p>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- Comment réviser -->
-    <section class="section" id="methode">
+    <section class="section section-alt" id="methode">
       <div class="container">
         <div class="section-heading">
           <span class="eyebrow">Méthode</span>
@@ -244,7 +417,7 @@
     </section>
 
     <!-- Fondements scientifiques -->
-    <section class="section section-alt" id="sources">
+    <section class="section" id="sources">
       <div class="container">
         <div class="section-heading">
           <span class="eyebrow">Fondements scientifiques</span>
@@ -298,7 +471,7 @@
     </section>
 
     <!-- Démo vidéo -->
-    <section class="section" id="demo">
+    <section class="section section-alt" id="demo">
       <div class="container">
         <div class="section-heading">
           <span class="eyebrow">Démo</span>
@@ -328,7 +501,7 @@
     </section>
 
     <!-- Open source -->
-    <section class="section section-alt" id="opensource">
+    <section class="section" id="opensource">
       <div class="container">
         <div class="section-heading">
           <span class="eyebrow">Open source</span>
@@ -350,7 +523,7 @@
     </section>
 
     <!-- Accès application + feedback -->
-    <section id="acces" class="section">
+    <section id="acces" class="section section-alt">
       <div class="container">
         <div class="section-heading">
           <span class="eyebrow">Retours</span>
@@ -378,7 +551,7 @@
     </section>
 
     <!-- Test Android : liste de diffusion -->
-    <section id="android" class="section section-alt">
+    <section id="android" class="section">
       <div class="container">
         <div class="section-heading">
           <span class="eyebrow">Test Android</span>
@@ -405,7 +578,7 @@
     </section>
 
     <!-- Audience -->
-    <section id="publics" class="section">
+    <section id="publics" class="section section-alt">
       <div class="container">
         <div class="section-heading">
           <span class="eyebrow">Pour qui ?</span>
@@ -435,7 +608,7 @@
     </section>
 
     <!-- Comparatif -->
-    <section class="section section-alt" id="comparatif">
+    <section class="section" id="comparatif">
       <div class="container">
         <div class="section-heading">
           <span class="eyebrow">Comparatif</span>
@@ -538,7 +711,7 @@
 
         <div class="compare-honesty">
           <h3>Ce que l'on a et ce que l'on a pas encore</h3>
-          <p>MyMemoMaster est le seul outil de ce comparatif à réunir cartes mentales, flashcards, exercices, planning, suivi enseignant et gestion d'établissement au même endroit — mais nous sommes une bêta jeune, pas un outil éprouvé depuis des années. Concrètement : pas encore d'application mobile native (contrairement à Anki ou Quizlet), et notre système de répétition espacée repose sur un système de Leitner classique (5 niveaux, intervalles fixes) — plus simple qu'un algorithme adaptatif comme le FSRS d'Anki, qui recalcule un intervalle personnalisé carte par carte.</p>
+          <p>MyMemoMaster est le seul outil de ce comparatif à réunir cartes mentales, flashcards, exercices, planning, suivi enseignant et gestion d'établissement au même endroit. Notre pari est de relier ces briques dans un même workflow (créer, planifier, réviser, mesurer, ajuster) plutôt que de les juxtaposer — mais nous sommes une bêta jeune, pas un outil éprouvé depuis des années. Concrètement : pas encore d'application mobile native publiée (contrairement à Anki ou Quizlet — une version Android est en préparation), et notre système de répétition espacée repose sur un système de Leitner classique (5 niveaux, intervalles fixes) — plus simple qu'un algorithme adaptatif comme le FSRS d'Anki, qui recalcule un intervalle personnalisé carte par carte. En complément, notre révision guidée choisit à votre place quoi réviser et dans quel ordre selon votre maîtrise, vos échéances et le temps disponible, mais sans recalculer d'intervalle carte par carte.</p>
           <p>À l'inverse, toutes les réponses sont corrigées automatiquement, avec une méthode adaptée à chaque type de question : correspondance exacte pour les QCM, analyse de date pour les questions de dates, équivalence algébrique pour les formules, et similarité sémantique par IA pour les réponses rédigées librement. Là où un utilisateur d'Anki doit systématiquement s'auto-évaluer en cliquant « Again / Hard / Good / Easy » — une méthode connue pour être sujette à l'indulgence envers soi-même — MyMemoMaster juge la réponse à sa place, quel que soit le type de question.</p>
         </div>
       </div>
@@ -581,6 +754,18 @@
           <details>
             <summary>Est-ce gratuit pendant la bêta ? <span>+</span></summary>
             <p>Oui, l’accès est entièrement gratuit pendant la bêta. Sur la version finale, l’offre étudiant restera gratuite ; les modalités de l’offre établissement ne sont pas encore définies.</p>
+          </details>
+          <details>
+            <summary>Qu’est-ce que la révision guidée ? <span>+</span></summary>
+            <p>C’est un parcours qui adapte vos séances à vos connaissances, à vos difficultés, à vos échéances et au temps disponible : l’application vous propose quoi réviser et dans quel ordre, à partir de vos cartes, exercices et cartes mentales. Elle n’utilise pas d’IA générative pour décider.</p>
+          </details>
+          <details>
+            <summary>Comment fonctionne la génération par IA ? <span>+</span></summary>
+            <p>Vous pouvez générer des cartes et des exercices à partir de vos contenus de cours. Chaque proposition vous est présentée pour relecture : rien n’est ajouté à vos ressources sans que vous l’ayez validé.</p>
+          </details>
+          <details>
+            <summary>Comment prendre en main l’application ? <span>+</span></summary>
+            <p>À la première connexion, un parcours d’onboarding présente les fonctionnalités principales et propose de premières actions, comme créer un contenu ou compléter son profil. Vous pouvez vous inscrire avec votre e-mail ou vous connecter avec Google, Microsoft ou GitHub.</p>
           </details>
         </div>
       </div>
