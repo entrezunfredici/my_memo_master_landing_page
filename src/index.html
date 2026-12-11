@@ -65,7 +65,7 @@
         "name": "MyMemoMaster est-il déjà disponible ?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Le projet est actuellement en phase de bêta test. Cela signifie que la plateforme est en cours d'évolution et qu'elle n'est pas encore présentée comme une version finalisée."
+          "text": "L'application est disponible et utilisable, mais elle est encore en bêta test : elle peut donc encore évoluer."
         }
       },
       {
@@ -145,6 +145,7 @@
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#top">Aller au contenu</a>
   <!-- Header / navigation -->
   <header class="site-header">
     <div class="container nav-wrap">
@@ -163,11 +164,11 @@
         <div class="nav-links">
           <a href="#publics">Pour qui</a>
           <a href="#fonctionnalites">Fonctionnalités</a>
-          <a href="#methode">Méthode</a>
           <a href="#demo">Démo</a>
-          <a href="#opensource">Open source</a>
+          <a href="#methode">Méthode</a>
           <a href="#comparatif">Comparatif</a>
           <a href="#faq">FAQ</a>
+          <a href="#opensource">Open source</a>
         </div>
         <div class="nav-actions">
           <a class="btn btn-secondary btn-sm" href="#acces">Retours</a>
@@ -184,14 +185,17 @@
     <section class="hero">
       <div class="container hero-head">
         <span class="eyebrow">● Bêta test en cours</span>
-        <h1>Vos révision, de la préparation à la progression, dans <span class="text-gradient">un seul parcours</span>.</h1>
+        <h1>Votre révision, de la préparation à la progression, dans <span class="text-gradient">un seul parcours</span>.</h1>
       </div>
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p>
-            <strong>MyMemoMaster</strong> ne se contente pas de réunir des outils, il relie toutes les étapes nécéssaires pour réviser :
-            ⇒ créer ses contenus, <br/> ⇒ planifier, <br/> ⇒ réviser avec un parcours guidé,  <br/> ⇒ mesurer sa progression et ajuster sa méthode.
-          </p>
+          <p><strong>MyMemoMaster</strong> ne se contente pas de réunir des outils, il relie toutes les étapes nécessaires pour réviser :</p>
+          <ul class="hero-steps">
+            <li>créer ses contenus,</li>
+            <li>planifier,</li>
+            <li>réviser avec un parcours guidé,</li>
+            <li>mesurer sa progression et ajuster sa méthode.</li>
+          </ul>
           <div class="hero-actions">
             <a class="btn btn-primary btn-lg" href="https://app.my-memo-master.com/auth">Accéder à l'application</a>
             <a class="btn btn-secondary btn-lg" href="#fonctionnalites">Découvrir les fonctionnalités</a>
@@ -217,8 +221,40 @@
       </div>
     </section>
 
+    <!-- Audience -->
+    <section id="publics" class="section section-alt">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Pour qui ?</span>
+          <h2>Une plateforme pensée pour plusieurs usages pédagogiques.</h2>
+          <p>MyMemoMaster s’adresse d’abord aux étudiants post-bac, avec une logique également utile pour les enseignants et, à terme, pour des structures éducatives.</p>
+        </div>
+
+        <div class="audience-grid">
+          <article class="card">
+            <h3>Étudiants</h3>
+            <ul class="list">
+              <li><span class="bullet">✓</span><span>Centraliser ses outils de révision pour limiter la dispersion.</span></li>
+              <li><span class="bullet">✓</span><span>Mettre en place une méthode de révision plus régulière.</span></li>
+              <li><span class="bullet">✓</span><span>Visualiser plus clairement ses priorités et sa progression.</span></li>
+            </ul>
+            <a class="btn btn-secondary btn-sm card-cta" href="#fonctionnalites" data-audience-link="etudiant">Voir les fonctionnalités pour étudiants</a>
+          </article>
+          <article class="card">
+            <h3>Enseignants et établissements</h3>
+            <ul class="list">
+              <li><span class="bullet">✓</span><span>Rejoindre une classe créée par son établissement, y partager des ressources, inviter des élèves et suivre leur activité.</span></li>
+              <li><span class="bullet">✓</span><span>Encourager des pratiques de révision plus actives et plus structurées.</span></li>
+              <li><span class="bullet">✓</span><span>Orienter les apprenants vers des routines de travail plus explicites.</span></li>
+            </ul>
+            <a class="btn btn-secondary btn-sm card-cta" href="#fonctionnalites" data-audience-link="enseignant">Voir les fonctionnalités pour enseignants</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- How it works 2 -->
-    <section class="section section-alt" id="fonctionnement">
+    <section class="section" id="fonctionnement">
       <div class="container">
         <div class="section-heading">
           <span class="eyebrow">Le workflow</span>
@@ -297,7 +333,7 @@
     </section>
 
     <!-- Fonctionnalités -->
-    <section class="section" id="fonctionnalites">
+    <section class="section section-alt" id="fonctionnalites">
       <div class="container">
         <div class="section-heading">
           <span class="eyebrow">Fonctionnalités</span>
@@ -305,67 +341,132 @@
           <p>Des outils de création, de révision et d’organisation qui travaillent ensemble, pour les étudiants comme pour les enseignants.</p>
         </div>
 
-        <div class="feature-grid feature-grid-rich">
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">🧭</div>
+        <div class="audience-filter" role="group" aria-label="Filtrer les fonctionnalités par public">
+          <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">Tout voir</button>
+          <button type="button" class="chip" data-filter="etudiant" aria-pressed="false">Pour les étudiants</button>
+          <button type="button" class="chip" data-filter="enseignant" aria-pressed="false">Pour les enseignants et établissements</button>
+        </div>
+
+        <div class="feature-grid feature-grid-rich" id="featureGrid">
+          <article class="feature-card" data-audience="etudiant">
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg></div>
             <h3>Révision guidée <span class="tag-new">Nouveau</span></h3>
             <p>Une séance qui s’adapte à vos connaissances, à vos difficultés, à vos échéances et au temps dont vous disposez : l’application vous indique quoi réviser et dans quel ordre, sans que vous ayez à choisir l’outil.</p>
           </article>
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">✨</div>
+          <article class="feature-card" data-audience="etudiant enseignant">
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4"/></svg></div>
             <h3>Génération par IA <span class="tag-new">Nouveau</span></h3>
             <p>Générez des cartes et des exercices à partir de vos contenus de cours, dont des PDF. Rien n’est ajouté sans votre accord : vous relisez, corrigez et validez chaque proposition avant de la conserver.</p>
           </article>
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">🗂️</div>
+          <article class="feature-card" data-audience="etudiant">
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2 2 7l10 5 10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></div>
             <h3>Flashcards &amp; Leitner</h3>
             <p>Répétition espacée : seules les cartes à réviser aujourd’hui vous sont présentées. La correction par similarité sémantique tolère les reformulations.</p>
           </article>
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">🧠</div>
+          <article class="feature-card" data-audience="etudiant enseignant">
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="19" r="2"/><path d="M6 6.5l4 3.5M18 6.5l-4 3.5M6 17.5l4-3.5M18 17.5l-4-3.5"/></svg></div>
             <h3>Cartes mentales</h3>
             <p>Un éditeur pour structurer vos cours, avec un lien de partage pour montrer une carte à un camarade ou à un enseignant.</p>
           </article>
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">📝</div>
+          <article class="feature-card" data-audience="etudiant enseignant">
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
             <h3>Exercices</h3>
             <p>Réponse libre, QCM, texte à trous, phrase à remettre en ordre : chaque type est corrigé automatiquement, avec le détail par question et l’historique de vos passages.</p>
           </article>
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">📅</div>
+          <article class="feature-card" data-audience="etudiant">
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
             <h3>Planificateur &amp; calendrier <span class="tag-new">Nouveau</span></h3>
             <p>Un plan de révision sur les 7 prochains jours, construit d’après vos cartes à réviser, vos examens proches et vos disponibilités. Calendrier, to-do du jour et rappels par e-mail.</p>
           </article>
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">🏅</div>
+          <article class="feature-card" data-audience="etudiant">
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></div>
             <h3>Badges &amp; séries <span class="tag-new">Nouveau</span></h3>
             <p>Badges, séries de jours consécutifs et défi quotidien pour garder le rythme sans y penser.</p>
           </article>
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">📊</div>
+          <article class="feature-card" data-audience="etudiant enseignant">
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 3v18h18"/><path d="M8 17v-6M13 17V7M18 17v-9"/></svg></div>
             <h3>Suivi de progression</h3>
             <p>Régularité, taux de réussite, progression par sujet. Vos indicateurs ne sont visibles d’un enseignant qu’avec votre consentement, révocable à tout moment.</p>
           </article>
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">🏫</div>
+          <article class="feature-card" data-audience="enseignant">
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6M9 11h.01M15 11h.01"/></svg></div>
             <h3>Classes &amp; établissements</h3>
             <p>Groupes classe créés par l’établissement : ressources partagées, devoirs, rendus et suivi des élèves par l’enseignant.</p>
           </article>
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">🚀</div>
+          <article class="feature-card" data-audience="etudiant enseignant">
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 15c-1 1-2 4-2 6 2 0 5-1 6-2"/><path d="M12 15 9 12c1-5 5-9 12-9 0 7-4 11-9 12z"/><circle cx="16" cy="8" r="1"/></svg></div>
             <h3>Prise en main guidée</h3>
             <p>À la première connexion, un parcours d’onboarding présente les fonctionnalités principales et propose de premières actions : créer un contenu, compléter son profil.</p>
           </article>
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">🔑</div>
+          <article class="feature-card" data-audience="etudiant enseignant">
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3"/></svg></div>
             <h3>Connexion simple</h3>
             <p>Inscrivez-vous avec votre e-mail, ou connectez-vous avec votre compte Google, Microsoft ou GitHub.</p>
           </article>
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">📱</div>
+          <article class="feature-card" data-audience="etudiant">
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
             <h3>Application Android <span class="tag-soon">En préparation</span></h3>
             <p>Une version Android est en préparation. <a class="inline-link" href="#android">Rejoignez la liste des testeurs</a>.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Démo vidéo -->
+    <section class="section" id="demo">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Démo</span>
+          <h2>Découvrez MyMemoMaster en situation de révision.</h2>
+          <p>Quatre démonstrations suivent le workflow de bout en bout : préparer ses contenus avec le parcours de création guidé, réviser avec le parcours de révision guidé, suivre sa progression, puis découvrir l'espace classe côté enseignants.</p>
+        </div>
+
+        <div class="section-heading demo-subheading demo-first">
+          <h3>Créez vos contenus pas à pas avec le parcours de création guidé</h3>
+          <p>Un parcours en quatre étapes qui vous accompagne de la carte mentale (formules, graphiques, liens entre notions) aux flashcards, à la série d'exercices (QCM, texte à trous…) puis à la planification de vos révisions. Vous n'avez plus à vous demander par où commencer.</p>
+        </div>
+
+        <div class="video-frame">
+          <button type="button" class="video-facade" id="demoCreationVideoFacade" data-src="assets/demo-parcours-creation.mp4" aria-label="Lancer la démo vidéo du parcours de création guidé de MyMemoMaster">
+            <img class="video-facade-cover" src="assets/video-cover-creation.webp" alt="" />
+            <span class="video-facade-label">Voir le parcours de création</span>
+          </button>
+        </div>
+
+        <div class="section-heading demo-subheading">
+          <h3>Révisez avec le parcours de révision guidé</h3>
+          <p>Choisissez la durée dont vous disposez : l'application vous propose la meilleure activité à chaque étape, ici une session de flashcards avec minuteur, en pouvant passer, mettre en pause ou terminer à tout moment. La démo montre aussi les réponses fausses et leur répartition dans les boîtes de Leitner.</p>
+        </div>
+
+        <div class="video-frame">
+          <button type="button" class="video-facade" id="demoRevisionVideoFacade" data-src="assets/demo-parcours-revision.mp4" aria-label="Lancer la démo vidéo du parcours de révision guidé de MyMemoMaster">
+            <img class="video-facade-cover" src="assets/video-cover-revision.webp" alt="" />
+            <span class="video-facade-label">Voir la révision guidée</span>
+          </button>
+        </div>
+
+        <div class="section-heading demo-subheading">
+          <h3>Suivez votre progression et gardez le rythme</h3>
+          <p>Cette démonstration présente l'accueil motivant (objectif et défi du jour, succès en cours), la page « Ma progression » avec sa régularité, sa discipline et ses badges, puis un badge débloqué en direct pendant une session de flashcards. Découvrez comment MyMemoMaster rend votre avancée visible, sans vous noyer dans les chiffres.</p>
+        </div>
+
+        <div class="video-frame">
+          <button type="button" class="video-facade" id="demoKpiVideoFacade" data-src="assets/demo-kpi.mp4" aria-label="Lancer la démo vidéo du suivi de progression de MyMemoMaster">
+            <img class="video-facade-cover" src="assets/video-cover-kpi.webp" alt="" />
+            <span class="video-facade-label">Voir la démo progression</span>
+          </button>
+        </div>
+
+        <div class="section-heading demo-subheading">
+          <h3>Découvrez les fonctionnalités dédiées aux groupes classe</h3>
+          <p>Cette démonstration présente l'espace classe : les groupes créés par l'établissement, l'invitation des élèves par les enseignants, le partage de ressources et l'attribution de devoirs. Découvrez comment MyMemoMaster facilite l'organisation et le suivi des activités pédagogiques.</p>
+        </div>
+
+        <div class="video-frame">
+          <button type="button" class="video-facade" id="demoClassVideoFacade" data-src="assets/demo-classroom.mp4" aria-label="Lancer la démo vidéo des fonctions de classe de MyMemoMaster">
+            <img class="video-facade-cover" src="assets/video-cover.webp" alt="" />
+            <span class="video-facade-label">Voir la démo classe</span>
+          </button>
         </div>
       </div>
     </section>
@@ -470,195 +571,30 @@
       </div>
     </section>
 
-    <!-- Démo vidéo -->
-    <section class="section section-alt" id="demo">
-      <div class="container">
-        <div class="section-heading">
-          <span class="eyebrow">Démo</span>
-          <h2>Découvrez MyMemoMaster en situation de révision.</h2>
-          <p>Quatre démonstrations suivent le workflow de bout en bout : préparer ses contenus avec le parcours de création guidé, réviser avec le parcours de révision guidé, suivre sa progression, puis découvrir l'espace classe côté enseignants.</p>
-        </div>
-
-        <div class="section-heading demo-subheading demo-first">
-          <h3>Créez vos contenus pas à pas avec le parcours de création guidé</h3>
-          <p>Un parcours en quatre étapes qui vous accompagne de la carte mentale (formules, graphiques, liens entre notions) aux flashcards, à la série d'exercices (QCM, texte à trous…) puis à la planification de vos révisions. Vous n'avez plus à vous demander par où commencer.</p>
-        </div>
-
-        <div class="video-frame">
-          <button type="button" class="video-facade" id="demoCreationVideoFacade" data-src="assets/demo-parcours-creation.mp4" aria-label="Lancer la démo vidéo du parcours de création guidé de MyMemoMaster">
-            <img class="video-facade-cover" src="assets/video-cover-creation.webp" alt="" />
-            <span class="video-facade-label">Voir le parcours de création</span>
-          </button>
-        </div>
-
-        <div class="section-heading demo-subheading">
-          <h3>Révisez avec le parcours de révision guidé</h3>
-          <p>Choisissez la durée dont vous disposez : l'application vous propose la meilleure activité à chaque étape, ici une session de flashcards avec minuteur, en pouvant passer, mettre en pause ou terminer à tout moment. La démo montre aussi les réponses fausses et leur répartition dans les boîtes de Leitner.</p>
-        </div>
-
-        <div class="video-frame">
-          <button type="button" class="video-facade" id="demoRevisionVideoFacade" data-src="assets/demo-parcours-revision.mp4" aria-label="Lancer la démo vidéo du parcours de révision guidé de MyMemoMaster">
-            <img class="video-facade-cover" src="assets/video-cover-revision.webp" alt="" />
-            <span class="video-facade-label">Voir la révision guidée</span>
-          </button>
-        </div>
-
-        <div class="section-heading demo-subheading">
-          <h3>Suivez votre progression et gardez le rythme</h3>
-          <p>Cette démonstration présente l'accueil motivant (objectif et défi du jour, succès en cours), la page « Ma progression » avec sa régularité, sa discipline et ses badges, puis un badge débloqué en direct pendant une session de flashcards. Découvrez comment MyMemoMaster rend votre avancée visible, sans vous noyer dans les chiffres.</p>
-        </div>
-
-        <div class="video-frame">
-          <button type="button" class="video-facade" id="demoKpiVideoFacade" data-src="assets/demo-kpi.mp4" aria-label="Lancer la démo vidéo du suivi de progression de MyMemoMaster">
-            <img class="video-facade-cover" src="assets/video-cover-kpi.webp" alt="" />
-            <span class="video-facade-label">Voir la démo progression</span>
-          </button>
-        </div>
-
-        <div class="section-heading demo-subheading">
-          <h3>Découvrez les fonctionnalités dédiées aux groupes classe</h3>
-          <p>Cette démonstration présente l'espace classe : les groupes créés par l'établissement, l'invitation des élèves par les enseignants, le partage de ressources et l'attribution de devoirs. Découvrez comment MyMemoMaster facilite l'organisation et le suivi des activités pédagogiques.</p>
-        </div>
-
-        <div class="video-frame">
-          <button type="button" class="video-facade" id="demoClassVideoFacade" data-src="assets/demo-classroom.mp4" aria-label="Lancer la démo vidéo des fonctions de classe de MyMemoMaster">
-            <img class="video-facade-cover" src="assets/video-cover.webp" alt="" />
-            <span class="video-facade-label">Voir la démo classe</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Open source -->
-    <section class="section" id="opensource">
-      <div class="container">
-        <div class="section-heading">
-          <span class="eyebrow">Open source</span>
-          <h2>Le code de MyMemoMaster est public, développé au grand jour.</h2>
-          <p>Le projet est construit sur un dépôt GitHub ouvert à tous : chacun peut consulter le code, suivre son avancement ou remonter un problème.</p>
-        </div>
-
-        <div class="oss-panel">
-          <div class="oss-icon" aria-hidden="true">
-            <svg viewBox="0 0 16 16" width="30" height="30" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-          </div>
-          <div class="oss-copy">
-            <h3>Explorer ou contribuer au projet</h3>
-            <p>Parcourez l’architecture technique, signalez un bug ou proposez une amélioration directement sur le dépôt.</p>
-          </div>
-          <a class="btn btn-secondary" href="https://github.com/entrezunfredici/MyMemoMaster" target="_blank" rel="noopener">Voir le dépôt sur GitHub</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Accès application + feedback -->
-    <section id="acces" class="section section-alt">
-      <div class="container">
-        <div class="section-heading">
-          <span class="eyebrow">Retours</span>
-          <h2>Faites-nous un retour pour aider MyMemoMaster à s’améliorer.</h2>
-          <p>Nous cherchons des retours de bêta testeurs, d’étudiants, d’enseignants et de personnes intéressées par la pédagogie numérique.</p>
-        </div>
-
-        <div class="engage-grid">
-          <article class="engage-card">
-            <h3>Nous faire un retour</h3>
-            <p>Vous avez une remarque ou une suggestion d’amélioration? Votre retour peut aider à faire evoluer la plateforme.</p>
-
-            <form id="feedbackForm">
-              <label for="feedbackMessage">Votre message
-                <textarea id="feedbackMessage" name="feedbackMessage" placeholder="Décrivez votre besoin, votre contexte ou votre retour d’expérience..." required></textarea>
-              </label>
-              <div class="cf-turnstile" id="feedbackTurnstile" data-sitekey="0x4AAAAAAC2JVuF9MNWoCGha"></div>
-              <button class="btn btn-secondary" type="submit">Envoyer un retour</button>
-            </form>
-            <p class="fine-print">Vous pouvez aussi écrire directement à <a id="contactEmailLink" href="mailto:support@my-memo-master.com">support@my-memo-master.com</a>.</p>
-            <div class="status-message" id="feedbackMessageStatus" role="status" aria-live="polite"></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Test Android : liste de diffusion -->
-    <section id="android" class="section">
-      <div class="container">
-        <div class="section-heading">
-          <span class="eyebrow">Test Android</span>
-          <h2>Testez l’application sur Android avant tout le monde.</h2>
-          <p>Une application Android est en préparation. Rejoignez la liste de diffusion des testeurs : nous vous préviendrons quand l’essai sera ouvert, et nous vous inscrirons à la phase de test de l’application auprès de Google.</p>
-        </div>
-
-        <div class="engage-grid">
-          <article class="engage-card">
-            <h3>Rejoindre la liste des testeurs</h3>
-
-            <form id="androidForm">
-              <label for="androidEmail">Votre adresse e-mail liée à votre compte Google
-                <input type="email" id="androidEmail" name="androidEmail" placeholder="prenom.nom@gmail.com" autocomplete="email" maxlength="254" required />
-              </label>
-              <div class="cf-turnstile" id="androidTurnstile" data-sitekey="0x4AAAAAAC2JVuF9MNWoCGha"></div>
-              <button class="btn btn-primary" type="submit">Rejoindre la liste Android</button>
-            </form>
-            <p class="fine-print">Votre adresse n’est utilisée que pour deux choses : vous informer de l’ouverture de l’essai Android et vous inscrire comme testeur auprès de Google (Google Play), ce qui suppose qu’elle soit associée à un compte Google. Voir la <a href="confidentialite.html">politique de confidentialité</a>.</p>
-            <div class="status-message" id="androidStatus" role="status" aria-live="polite"></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Audience -->
-    <section id="publics" class="section section-alt">
-      <div class="container">
-        <div class="section-heading">
-          <span class="eyebrow">Pour qui ?</span>
-          <h2>Une plateforme pensée pour plusieurs usages pédagogiques.</h2>
-          <p>MyMemoMaster s’adresse d’abord aux étudiants post-bac, avec une logique également utile pour les enseignants et, à terme, pour des structures éducatives.</p>
-        </div>
-
-        <div class="audience-grid">
-          <article class="card">
-            <h3>Étudiants</h3>
-            <ul class="list">
-              <li><span class="bullet">✓</span><span>Centraliser ses outils de révision pour limiter la dispersion.</span></li>
-              <li><span class="bullet">✓</span><span>Mettre en place une méthode de révision plus régulière.</span></li>
-              <li><span class="bullet">✓</span><span>Visualiser plus clairement ses priorités et sa progression.</span></li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3>Enseignants</h3>
-            <ul class="list">
-              <li><span class="bullet">✓</span><span>Rejoindre une classe créée par son établissement, y partager des ressources, inviter des élèves et suivre leur activité.</span></li>
-              <li><span class="bullet">✓</span><span>Encourager des pratiques de révision plus actives et plus structurées.</span></li>
-              <li><span class="bullet">✓</span><span>Orienter les apprenants vers des routines de travail plus explicites.</span></li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- Comparatif -->
-    <section class="section" id="comparatif">
+    <section class="section section-alt" id="comparatif">
       <div class="container">
         <div class="section-heading">
           <span class="eyebrow">Comparatif</span>
           <h2>Comment MyMemoMaster se situe face aux outils existants.</h2>
-          <p>Un comparatif honnête, vérifié indépendamment sur les sites et pages tarifaires de chaque outil au moment de la rédaction — pas seulement notre propre lecture de la concurrence.</p>
+          <p>Un comparatif que nous voulons honnête et vérifiable : les prix et offres ont été relevés le <time datetime="2026-12-11">11 décembre 2026</time> sur les pages officielles de chaque outil (liens ci-dessous). Ils évoluent régulièrement : vérifiez-les avant de vous décider. Les fonctionnalités reflètent notre lecture de la documentation publique de chaque outil.</p>
         </div>
 
         <div class="table-scroll">
           <table class="compare-table">
+            <caption class="sr-only">Comparatif de MyMemoMaster avec Wooflash, Quizlet, Anki, XMind et Moodle</caption>
             <thead>
               <tr>
-                <th>Outil</th>
-                <th>Cible principale</th>
-                <th>Révision active</th>
-                <th>Cartes mentales</th>
-                <th>Exercices</th>
-                <th>Planning</th>
-                <th>Suivi enseignant</th>
-                <th>Établissement</th>
-                <th>IA</th>
-                <th>Prix / modèle</th>
+                <th scope="col">Outil</th>
+                <th scope="col">Cible principale</th>
+                <th scope="col">Révision active</th>
+                <th scope="col">Cartes mentales</th>
+                <th scope="col">Exercices</th>
+                <th scope="col">Planning</th>
+                <th scope="col">Suivi enseignant</th>
+                <th scope="col">Établissement</th>
+                <th scope="col">IA</th>
+                <th scope="col">Prix / modèle</th>
               </tr>
             </thead>
             <tbody>
@@ -684,7 +620,7 @@
                 <td>Oui</td>
                 <td>Oui</td>
                 <td>Oui</td>
-                <td>Freemium + offre campus</td>
+                <td>Gratuit pour les étudiants ; Premium enseignant ~7 €/mois (facturé à l'année) ; offre campus sur devis</td>
               </tr>
               <tr>
                 <td>Quizlet</td>
@@ -696,7 +632,7 @@
                 <td>Oui (payant)</td>
                 <td>Oui</td>
                 <td>Oui</td>
-                <td>~8-10$/mois (Plus)</td>
+                <td>Freemium ; Plus ~8 $/mois (ou ~36 $/an) ; Unlimited ~10 $/mois</td>
               </tr>
               <tr>
                 <td>Anki</td>
@@ -708,7 +644,7 @@
                 <td>Non</td>
                 <td>Non</td>
                 <td>Non nativement (extensions tierces)</td>
-                <td>Gratuit + app iOS 24,99$ (une fois)</td>
+                <td>Gratuit sur ordinateur et Android (AnkiDroid) ; application iOS payante, 24,99 $ (prix variable selon le pays)</td>
               </tr>
               <tr>
                 <td>XMind</td>
@@ -720,7 +656,7 @@
                 <td>Faible</td>
                 <td>Non confirmé</td>
                 <td>Oui</td>
-                <td>Freemium, ~5-6$/mois (Pro)</td>
+                <td>Freemium ; Pro payant, ~4 à 6 $/mois selon la formule</td>
               </tr>
               <tr>
                 <td>Moodle</td>
@@ -732,11 +668,20 @@
                 <td>Oui</td>
                 <td>Oui</td>
                 <td>Variable (plugins)</td>
-                <td>Open source, coût de déploiement</td>
+                <td>Open source ; coût de déploiement et d'hébergement</td>
               </tr>
             </tbody>
           </table>
         </div>
+
+        <p class="compare-sources">
+          <strong>Sources (consultées le <time datetime="2026-12-11">11/12/2026</time>) :</strong>
+          <a href="https://www.wooflash.com/en/pricing" target="_blank" rel="noopener">Wooflash</a> ·
+          <a href="https://quizlet.com/upgrade" target="_blank" rel="noopener">Quizlet</a> ·
+          <a href="https://docs.ankiweb.net/faqs/why-does-ankimobile-cost-more-than-a-typical-mobile-app" target="_blank" rel="noopener">Anki (iOS)</a> ·
+          <a href="https://xmind.com/pricing" target="_blank" rel="noopener">XMind</a> ·
+          <a href="https://moodle.org" target="_blank" rel="noopener">Moodle</a>
+        </p>
 
         <div class="compare-honesty">
           <h3>Ce que l'on a et ce que l'on a pas encore</h3>
@@ -747,7 +692,7 @@
     </section>
 
     <!-- FAQ -->
-    <section id="faq" class="section section-alt">
+    <section id="faq" class="section">
       <div class="container">
         <div class="section-heading">
           <span class="eyebrow">FAQ</span>
@@ -758,7 +703,7 @@
         <div class="faq-list">
           <details>
             <summary>MyMemoMaster est-il déjà disponible ? <span>+</span></summary>
-            <p>L'application est disponible et utilisable, mais elle est encore enbeta test (et peut donc être enmener a evoluer).</p>
+            <p>L'application est disponible et utilisable, mais elle est encore en bêta test : elle peut donc encore évoluer.</p>
           </details>
           <details>
             <summary>Que veut dire bêta test ? <span>+</span></summary>
@@ -799,6 +744,84 @@
         </div>
       </div>
     </section>
+
+    <!-- Open source -->
+    <section class="section section-alt" id="opensource">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Open source</span>
+          <h2>Le code de MyMemoMaster est public, développé au grand jour.</h2>
+          <p>Le projet est construit sur un dépôt GitHub ouvert à tous : chacun peut consulter le code, suivre son avancement ou remonter un problème.</p>
+        </div>
+
+        <div class="oss-panel">
+          <div class="oss-icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="30" height="30" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          </div>
+          <div class="oss-copy">
+            <h3>Explorer ou contribuer au projet</h3>
+            <p>Parcourez l’architecture technique, signalez un bug ou proposez une amélioration directement sur le dépôt.</p>
+          </div>
+          <a class="btn btn-secondary" href="https://github.com/entrezunfredici/MyMemoMaster" target="_blank" rel="noopener">Voir le dépôt sur GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Accès application + feedback -->
+    <section id="acces" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Retours</span>
+          <h2>Faites-nous un retour pour aider MyMemoMaster à s’améliorer.</h2>
+          <p>Nous cherchons des retours de bêta testeurs, d’étudiants, d’enseignants et de personnes intéressées par la pédagogie numérique.</p>
+        </div>
+
+        <div class="engage-grid">
+          <article class="engage-card">
+            <h3>Nous faire un retour</h3>
+            <p>Vous avez une remarque ou une suggestion d’amélioration ? Votre retour peut aider à faire évoluer la plateforme.</p>
+
+            <form id="feedbackForm">
+              <label for="feedbackMessage">Votre message
+                <textarea id="feedbackMessage" name="feedbackMessage" placeholder="Décrivez votre besoin, votre contexte ou votre retour d’expérience..." required></textarea>
+              </label>
+              <div class="cf-turnstile" id="feedbackTurnstile" data-sitekey="0x4AAAAAAC2JVuF9MNWoCGha"></div>
+              <button class="btn btn-secondary" type="submit">Envoyer un retour</button>
+            </form>
+            <p class="fine-print">Vous pouvez aussi écrire directement à <a id="contactEmailLink" href="mailto:support@my-memo-master.com">support@my-memo-master.com</a>.</p>
+            <div class="status-message" id="feedbackMessageStatus" role="status" aria-live="polite"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Test Android : liste de diffusion -->
+    <section id="android" class="section section-alt">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Test Android</span>
+          <h2>Testez l’application sur Android avant tout le monde.</h2>
+          <p>Une application Android est en préparation. Rejoignez la liste de diffusion des testeurs : nous vous préviendrons quand l’essai sera ouvert, et nous vous inscrirons à la phase de test de l’application auprès de Google.</p>
+        </div>
+
+        <div class="engage-grid">
+          <article class="engage-card">
+            <h3>Rejoindre la liste des testeurs</h3>
+
+            <form id="androidForm">
+              <label for="androidEmail">Votre adresse e-mail liée à votre compte Google
+                <input type="email" id="androidEmail" name="androidEmail" placeholder="prenom.nom@gmail.com" autocomplete="email" maxlength="254" required />
+              </label>
+              <div class="cf-turnstile" id="androidTurnstile" data-sitekey="0x4AAAAAAC2JVuF9MNWoCGha"></div>
+              <button class="btn btn-primary" type="submit">Rejoindre la liste Android</button>
+            </form>
+            <p class="fine-print">Votre adresse n’est utilisée que pour deux choses : vous informer de l’ouverture de l’essai Android et vous inscrire comme testeur auprès de Google (Google Play), ce qui suppose qu’elle soit associée à un compte Google. Voir la <a href="confidentialite.html">politique de confidentialité</a>.</p>
+            <div class="status-message" id="androidStatus" role="status" aria-live="polite"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Footer -->
@@ -824,12 +847,13 @@
           <a href="#acces">Retours</a>
           <a href="#opensource">Open source</a>
           <a href="#faq">FAQ</a>
+          <a href="mentions-legales.html">Mentions légales</a>
           <a href="confidentialite.html">Confidentialité</a>
           <a href="regles-usage.html">Règles d'usage</a>
           <a href="suppression.html">Suppression de compte</a>
           <a id="footerContactLink" href="mailto:support@my-memo-master.com">Contact</a>
         </div>
-        <p class="footer-meta">© <span id="currentYear"></span> <span id="footerProjectName">MyMemoMaster</span> — Tous droits réservés.</p>
+        <p class="footer-meta">© <span id="currentYear"></span> <span id="footerProjectName">MyMemoMaster</span> — Contenus du site : tous droits réservés. Code de l’application sous <a href="https://github.com/entrezunfredici/MyMemoMaster/blob/main/LICENSE" target="_blank" rel="noopener">licence MIT</a>.</p>
       </div>
     </div>
   </footer>

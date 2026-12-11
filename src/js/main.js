@@ -58,3 +58,26 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
     io.observe(el);
   });
 }
+
+// Sélecteur de public : filtre les fonctionnalités (étudiants / enseignants)
+const featureGrid = document.getElementById('featureGrid');
+const filterButtons = document.querySelectorAll('.audience-filter [data-filter]');
+function applyAudienceFilter(filter) {
+  if (!featureGrid) return;
+  filterButtons.forEach((btn) => {
+    const active = btn.dataset.filter === filter;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+  featureGrid.querySelectorAll('.feature-card').forEach((card) => {
+    const audiences = (card.dataset.audience || '').split(' ');
+    const show = filter === 'all' || audiences.includes(filter);
+    card.hidden = !show;
+    // Une carte masquée alors qu'elle n'est pas encore apparue reste visible quand on la ré-affiche
+    if (show) card.classList.add('is-visible');
+  });
+}
+filterButtons.forEach((btn) => btn.addEventListener('click', () => applyAudienceFilter(btn.dataset.filter)));
+document.querySelectorAll('[data-audience-link]').forEach((link) =>
+  link.addEventListener('click', () => applyAudienceFilter(link.dataset.audienceLink))
+);
